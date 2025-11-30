@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Fund Calculator</title>
+    <link rel="stylesheet" href="style.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="apply.js" defer></script>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>Mutual Fund Calculator</h1>
+        <form id="mfForm">
+            <div class="grid">
+                <div class="field">
+                    <label for="type">Investment Type</label>
+                    <select  id="type">
+                        <option value="sip">SIP</option>
+                        <option value="lumpsum">Lump Sum</option>
+                    </select>
+                </div>
+                <div class="field">
+                     <label id="amountLabel" for="amount">Monthly investment (₹)</label>
+                    <input id="amount" type="number" min="0" step="100" value="2500" required />
+               </div>
+               <div class="field">
+            <label for="rate">Expected annual return (%)</label>
+            <input id="rate" type="number" min="0" step="0.1" value="12" required />
+          </div>
+        </div>
+         <button type="submit" class="primary">Calculate</button>
+        </form>
+         <div class="results">
+        <div class="metric">
+          <span class="label">Final corpus</span>
+          <span id="finalCorpus" class="value">₹0</span>
+        </div>
+        <div class="metric">
+          <span class="label">Invested amount</span>
+          <span id="investedAmount" class="value">₹0</span>
+        </div>
+        <div class="metric">
+          <span class="label">Wealth gain</span>
+          <span id="wealthGain" class="value">₹0</span>
+        </div>
+    </div>
+</div>
+ <div class="card">
+      <h2>Investment growth over time</h2>
+      <canvas id="growthChart" height="120"></canvas>
+    </div>
+  </div>    
+
+</body>
+</html>
